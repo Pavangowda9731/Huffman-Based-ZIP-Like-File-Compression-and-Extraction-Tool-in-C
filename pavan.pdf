@@ -1,0 +1,165 @@
+Huffman Compression & Decompression Flow
+Part 1: Compression (input file → compressed file)
+1. Open input file
+o Open the file you want to compress (e.g., input.txt).
+o Read it in binary mode.
+2. Count frequency of each character
+o Go through each character in the file.
+o Count how many times each character appears.
+o Store it in freq[256] array.
+Example: "ABCABA"
+A → 3 times
+B → 2 times
+C → 1 time
+3. Build Huffman Tree
+o Use the frequency table to build a binary tree.
+o Characters with smaller frequencies go deeper in the tree.
+o Each leaf node = a character.
+o The path from root to leaf = Huffman code (0 = left, 1 = right).
+Example codes:
+A → 0
+B → 11
+C → 10
+4. Generate Huffman codes for each character
+o Traverse the tree recursively.
+o Store the binary code for each character in codes[256][MAX_SIZE].
+5. Open output file
+o This is your compressed file (e.g., output.huf).
+o Write the frequency table first — needed for decompression.
+6. Encode the input file using Huffman codes
+o Go through input file again.
+o For each character, replace it with its Huffman code (sequence of bits).
+o Use writeBit() to store bits into a buffer, and write full bytes to the file.
+7. Flush remaining bits
+o After all characters are encoded, there may be leftover bits in the buffer.
+o flushBuffer() writes these remaining bits to the file.
+8. Close files & free memory
+o Close both input and output files.
+o Free the Huffman tree memory.
+✅ Output: Compressed file containing frequency table + encoded bits.
+Part 2: Decompression (compressed file → original file)
+1. Open compressed input file
+o Read the compressed file (output.huf) in binary mode.
+2. Read frequency table
+o The first part of the file contains freq[256].
+o Use it to rebuild the same Huffman tree as during compression.
+3. Rebuild Huffman Tree
+o Use the frequency table to reconstruct tree structure.
+o Each leaf node = original character.
+4. Open output file
+o This will be the decompressed original file (decompressed.txt).
+5. Decode bits from file
+o Read one bit at a time using readBit().
+o Traverse Huffman tree:
+ 0 → go left
+ 1 → go right
+o When you reach a leaf node, you found a character:
+ Write it to the output file.
+ Go back to the root to decode the next character.
+6. Repeat until all characters decoded
+o Use the total character count from frequency table to know when to stop.
+7. Close files & free memory
+o Close input and output files.
+o Free Huffman tree memory.
+✅ Output: Original file restored exactly as before compression.
+Extra Concept Notes
+ writeBit() → collects bits → writes full byte to output file
+ flushBuffer() → writes leftover bits at the end
+ readBit() → reads bits from file one by one, unpacking from bytes
+ Huffman coding saves space because frequent characters use fewer bits.
+Example Flow for ABCABA
+Input file:
+A B C A B A
+Compression:
+1. Frequency: A=3, B=2, C=1
+2. Huffman codes: A=0, B=11, C=10
+3. Bit stream: 0 11 10 0 11 0 → packed into bytes
+4. Output file contains frequency table + bit stream
+Decompression:
+1. Read frequency table → rebuild tree
+2. Read bits → traverse tree: 0 → A, 11 → B, 10 → C
+3. Write characters → reconstruct ABCABA
+
+
+
+Huffman Compression & Decompression Flow
+Part 1: Compression (input file → compressed file)
+1. Open input file
+o Open the file you want to compress (e.g., input.txt).
+o Read it in binary mode.
+2. Count frequency of each character
+o Go through each character in the file.
+o Count how many times each character appears.
+o Store it in freq[256] array.
+Example: "ABCABA"
+A → 3 times
+B → 2 times
+C → 1 time
+3. Build Huffman Tree
+o Use the frequency table to build a binary tree.
+o Characters with smaller frequencies go deeper in the tree.
+o Each leaf node = a character.
+o The path from root to leaf = Huffman code (0 = left, 1 = right).
+Example codes:
+A → 0
+B → 11
+C → 10
+4. Generate Huffman codes for each character
+o Traverse the tree recursively.
+o Store the binary code for each character in codes[256][MAX_SIZE].
+5. Open output file
+o This is your compressed file (e.g., output.huf).
+o Write the frequency table first — needed for decompression.
+6. Encode the input file using Huffman codes
+o Go through input file again.
+o For each character, replace it with its Huffman code (sequence of bits).
+o Use writeBit() to store bits into a buffer, and write full bytes to the file.
+7. Flush remaining bits
+o After all characters are encoded, there may be leftover bits in the buffer.
+o flushBuffer() writes these remaining bits to the file.
+8. Close files & free memory
+o Close both input and output files.
+o Free the Huffman tree memory.
+✅ Output: Compressed file containing frequency table + encoded bits.
+Part 2: Decompression (compressed file → original file)
+1. Open compressed input file
+o Read the compressed file (output.huf) in binary mode.
+2. Read frequency table
+o The first part of the file contains freq[256].
+o Use it to rebuild the same Huffman tree as during compression.
+3. Rebuild Huffman Tree
+o Use the frequency table to reconstruct tree structure.
+o Each leaf node = original character.
+4. Open output file
+o This will be the decompressed original file (decompressed.txt).
+5. Decode bits from file
+o Read one bit at a time using readBit().
+o Traverse Huffman tree:
+ 0 → go left
+ 1 → go right
+o When you reach a leaf node, you found a character:
+ Write it to the output file.
+ Go back to the root to decode the next character.
+6. Repeat until all characters decoded
+o Use the total character count from frequency table to know when to stop.
+7. Close files & free memory
+o Close input and output files.
+o Free Huffman tree memory.
+✅ Output: Original file restored exactly as before compression.
+Extra Concept Notes
+ writeBit() → collects bits → writes full byte to output file
+ flushBuffer() → writes leftover bits at the end
+ readBit() → reads bits from file one by one, unpacking from bytes
+ Huffman coding saves space because frequent characters use fewer bits.
+Example Flow for ABCABA
+Input file:
+A B C A B A
+Compression:
+1. Frequency: A=3, B=2, C=1
+2. Huffman codes: A=0, B=11, C=10
+3. Bit stream: 0 11 10 0 11 0 → packed into bytes
+4. Output file contains frequency table + bit stream
+Decompression:
+1. Read frequency table → rebuild tree
+2. Read bits → traverse tree: 0 → A, 11 → B, 10 → C
+3. Write characters → reconstruct ABCABA
